@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      CAPTURE_REVISION: '901a34c7ae8189dd321a323266121aafe0f96b0f'
+      CAPTURE_REVISION: '43cdbb5986423ffe9539b16fd860a00fe6e7b5c1'
     steps:
       - name: Check out the capture tools and their source history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -28,20 +28,32 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
           node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
-      - name: Check the pinned representative page
+      - name: Compare all pinned mathematics at both widths
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node verification/hosted_math/probe_hosted_math.cjs \
-            --root "$GITHUB_WORKSPACE" \
-            --repository "$GITHUB_REPOSITORY" \
-            --revision "$CAPTURE_REVISION" \
-            --page science/independent-process.md \
-            --output "$RUNNER_TEMP/hosted-math"
+          capture=(
+            node verification/hosted_math/capture_hosted_math.cjs
+            --root "$GITHUB_WORKSPACE"
+            --repository "$GITHUB_REPOSITORY"
+            --revision "$CAPTURE_REVISION"
+          )
+          if "${capture[@]}" --output "$RUNNER_TEMP/hosted-math"; then
+            exit 0
+          fi
+          report="$RUNNER_TEMP/hosted-math/hosted-report.json"
+          if test -f "$report" && grep -q "transport_failure: Error: HTTP 50[234]" "$report"; then
+            mv "$RUNNER_TEMP/hosted-math" "$RUNNER_TEMP/hosted-math-first"
+            "${capture[@]}" --resume-from "$RUNNER_TEMP/hosted-math-first" --output "$RUNNER_TEMP/hosted-math"
+          else
+            exit 1
+          fi
       - name: Upload the observation
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: hosted-math-${{ env.CAPTURE_REVISION }}
-          path: ${{ runner.temp }}/hosted-math
+          path: |
+            ${{ runner.temp }}/hosted-math
+            ${{ runner.temp }}/hosted-math-first
           if-no-files-found: error
           retention-days: 14
