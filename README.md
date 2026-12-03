@@ -10,7 +10,7 @@ Each slot applies a Pauli frame before the joint qubit–bath unitary and undoes
 | --- | --- |
 | Protect the qubit at all logical interfaces | The explicit schedule uses $`2\lceil\log_4(3n+1)\rceil`$ uniform bits. The worst tester half trace distance from ideal is at most $`\tfrac12(1+e^L)^2 S`$. |
 | Determine the necessary randomness | An oblivious sequence of rotations can align with the most probable schedule. Achieving $`O(1/n)`$ error at fixed nonzero total angle requires $`\log_2 n-O(1)`$ bits of min-entropy. |
-| Reproduce independent random frames | For $`\beta_j\le a/n`$ at fixed $`0<a\le1`$ and $`\epsilon\le a^2/(8n)`$, the [optimal seed length](science/approximate-frame-randomness.md) is $`\Theta_a(k\log(1+n/k))`$ bits, where $`k`$ is $`\lfloor\log(1/\epsilon)/\log n\rfloor`$ clipped to $`[1,n]`$. Exact reproduction can require $`2n`$ bits. |
+| Reproduce independent random frames | For $`\beta_j\le a/n`$ at fixed $`0\lt a\le1`$ and $`\epsilon\le a^2/(8n)`$, the [optimal seed length](science/approximate-frame-randomness.md) is $`\Theta_a(k\log(1+n/k))`$ bits, where $`k`$ is $`\lfloor\log(1/\epsilon)/\log n\rfloor`$ clipped to $`[1,n]`$. Exact reproduction can require $`2n`$ bits. |
 
 Here $`S=\sum_j\beta_j^2`$ and $`L=\sqrt3\sum_j\beta_j`$, where $`\beta_j`$ is the root-sum-square operator norm of the three nonidentity Pauli coefficients of the joint unitary in slot $`j`$. If the sum of the slot strengths is bounded and the largest strength is $`O(1/n)`$, then $`S=O(1/n)`$.
 

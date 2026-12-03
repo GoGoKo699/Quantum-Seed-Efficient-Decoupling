@@ -6,7 +6,7 @@ Independent frame choices require two random bits at every slot. The [factorial-
 
 Keep the same bath, supplied joint unitaries and adaptive logical ports as in the [process model](model.md). The reference uses fresh uniform Pauli labels. The controller to be compared draws a single private seed and generates its frame sequence. The comparison uses half trace distance of the same tester's accessible outputs, maximized over testers. The bath and the supplied slot dynamics are independent of the chosen seed.
 
-Fix $`0<a\le1`$ and require $`\beta_j\le a/n`$ for all $`n\ge2`$ slots. For $`0<\epsilon\le a^2/(8n)`$, set
+Fix $`0\lt a\le1`$ and require $`\beta_j\le a/n`$ for all $`n\ge2`$ slots. For $`0\lt\epsilon\le a^2/(8n)`$, set
 
 ```math
 y=\log(1/\epsilon),\qquad
@@ -60,7 +60,7 @@ d(\mathfrak P_t,\mathfrak P_{\rm iid})
 \qquad S=\sum_j\beta_j^2\le a^2/n .
 ```
 
-Choose the smallest $`t\ge2`$ for which this upper bound, using $`S=a^2/n`$ and $`L=\sqrt3a`$, reaches the target. Use fresh independent labels if no such $`t<n`$ exists. At fixed $`L`$, once $`t\ge 4L+2`$ the consecutive terms after the first have ratio at most one half. The bound $`r!\ge(r/e)^r`$ then gives a tail at most $`2(2eL/(t-1))^{t-1}`$. In particular an order $`O_a(y/\log(e+y))`$ suffices when it lies below the number of slots.
+Choose the smallest $`t\ge2`$ for which this upper bound, using $`S=a^2/n`$ and $`L=\sqrt3a`$, reaches the target. Use fresh independent labels if no such $`t\lt n`$ exists. At fixed $`L`$, once $`t\ge 4L+2`$ the consecutive terms after the first have ratio at most one half. The bound $`r!\ge(r/e)^r`$ then gives a tail at most $`2(2eL/(t-1))^{t-1}`$. In particular an order $`O_a(y/\log(e+y))`$ suffices when it lies below the number of slots.
 
 ### Build the schedule table
 
