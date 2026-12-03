@@ -10,7 +10,7 @@ Each slot applies a Pauli frame before the joint qubit–bath unitary and undoes
 | --- | --- |
 | Protect the qubit at all logical interfaces | The explicit schedule uses $`2\lceil\log_4(3n+1)\rceil`$ uniform bits. The worst tester half trace distance from ideal is at most $`\tfrac12(1+e^L)^2 S`$. |
 | Determine the necessary randomness | An oblivious sequence of rotations can align with the most probable schedule. Achieving $`O(1/n)`$ error at fixed nonzero total angle requires $`\log_2 n-O(1)`$ bits of min-entropy. |
-| Reproduce independent random frames | A $`t`$-wise independent schedule uses $`O(t\log n)`$ bits and approximates the independent-frame process with a factorial-tail error bound. Exact reproduction can require $`4^n`$ deterministic schedules. |
+| Reproduce independent random frames | For $`\beta_j\le a/n`$ at fixed $`0\lt a\le1`$ and $`\epsilon\le a^2/(8n)`$, the [optimal seed length](science/approximate-frame-randomness.md) is $`\Theta_a(k\log(1+n/k))`$ bits, where $`k`$ is $`\lfloor\log(1/\epsilon)/\log n\rfloor`$ clipped to $`[1,n]`$. Exact reproduction can require $`2n`$ bits. |
 
 Here $`S=\sum_j\beta_j^2`$ and $`L=\sqrt3\sum_j\beta_j`$, where $`\beta_j`$ is the root-sum-square operator norm of the three nonidentity Pauli coefficients of the joint unitary in slot $`j`$. If the sum of the slot strengths is bounded and the largest strength is $`O(1/n)`$, then $`S=O(1/n)`$.
 
@@ -24,6 +24,8 @@ In a [five-slot calculation](verification/README.md), four uniform seed bits giv
 
 Each slot costs one field dot product using `O(m)` field operations and up to one Pauli frame operation at each boundary. With separate X and Z pulses, that is at most four pulses per slot. For finite-duration pulses, use the [joint slot-error budget](science/control-robustness.md#pulse-budgets) on the qubit and retained bath.
 
+To approximate independent frames, use the [small-bias generator](science/approximate-frame-randomness.md#generate-the-frame-bits) or the [exact-marginal table](science/approximate-frame-randomness.md#build-the-schedule-table) in step 1, then apply the same dressing and undoing operations. The seed order stays logarithmic at fixed inverse-polynomial accuracy. It grows to order $`n\log\log n/\log n`$ at $`\epsilon=e^{-n}`$. Table preparation and storage are charged separately.
+
 ## Read the science
 
 The [scientific account](science/README.md) starts with the control mechanism and connects the proofs to the physical resources.
@@ -35,6 +37,7 @@ The [scientific account](science/README.md) starts with the control mechanism an
 | Why does pairwise independence control the whole process? | [Complete process-error bound](science/process-bound.md) |
 | Why are logarithmically many bits necessary? | [Seed-entropy converse](science/converse.md) |
 | How closely can a short seed reproduce independent controls? | [Independent-frame simulation](science/independent-process.md) |
+| How many random bits are necessary at a given accuracy? | [Approximate frame randomness](science/approximate-frame-randomness.md) |
 | How much imperfect control or seed leakage can the guarantee tolerate? | [Control robustness](science/control-robustness.md) |
 | Which results and techniques are inherited? | [Related work](references/RELATED_WORK.md) |
 | How can I check the finite examples? | [Verification](verification/README.md) |

@@ -8,5 +8,6 @@ The seed saving concerns the number of private random bits drawn per run. The nu
 
 1. Read the [model](model.md) for the exact control and tester interfaces.
 2. Follow the [seed construction](seed.md) and [process proof](process-bound.md) for the attaining protocol.
-3. Compare the [entropy converse](converse.md) with the [independent-frame comparison](independent-process.md). They concern two distinct operational tasks.
-4. Use the [robustness bounds](control-robustness.md) to account for deviations from ideal controls, and the [verification](../verification/README.md) for finite calculations.
+3. Compare the [entropy converse](converse.md) for protection against error with the [independent-frame comparison](independent-process.md) for reproducing fresh random controls.
+4. Read the [seed and accuracy theorem](approximate-frame-randomness.md) for weak slots. Small-bias frames control every output character, and a fresh Bell pair at each port exposes the support needed at high precision.
+5. Use the [robustness bounds](control-robustness.md) to account for deviations from ideal controls, and the [verification](../verification/README.md) for finite calculations.

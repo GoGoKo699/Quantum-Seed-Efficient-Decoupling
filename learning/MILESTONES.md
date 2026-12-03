@@ -202,19 +202,19 @@ The [Watrous bridge](WATROUS_BRIDGE.md) supplies the relevant textbook sections.
 
 ### M25 Approximating independently sampled frames
 
-**Central question.** What extra guarantee does raising the independence order buy?
+**Central question.** Which character averages need to be controlled to approximate independent frames?
 
-**Understanding target.** Explain why a density contribution of total degree up to the independence order has the same average under both schedules. Connect the unmatched degrees to a factorial tail and the increased seed length.
+**Understanding target.** Identify the density terms that are exact under both schedules when their degree lies within the independence order. Then bound all unmatched character averages using a small-bias sampler and the sum of the coefficient norms. Compare the factorial tail with the small-bias bound as the required accuracy increases.
 
-**Prerequisites and connection.** [M07](#m07-independence-of-pairs-of-slots), [M17](#m17-organizing-nonidentity-histories-by-degree), [M20](#m20-from-amplitudes-to-an-averaged-state), [M22](#m22-the-fixed-total-strength-regime). This compares two controlled processes directly. [Independent-process comparison](../science/independent-process.md)
+**Prerequisites and connection.** [M07](#m07-independence-of-pairs-of-slots), [M17](#m17-organizing-nonidentity-histories-by-degree), [M20](#m20-from-amplitudes-to-an-averaged-state), [M22](#m22-the-fixed-total-strength-regime). This compares two controlled processes directly. [Independent-process comparison](../science/independent-process.md) · [Accuracy theorem](../science/approximate-frame-randomness.md)
 
 ### M26 Exact matching and full process rank
 
-**Central question.** Why can reproducing independent frames exactly require many more schedules?
+**Central question.** How can a tester translate a Bell spectrum into a seed lower bound at finite accuracy?
 
-**Understanding target.** Follow a tester that inserts a fresh half Bell pair at every port and collects the outputs. Explain how full rank gives a lower bound on the number of pure deterministic histories in an exact ensemble.
+**Understanding target.** Follow a tester that inserts a fresh half Bell pair at every port and collects the outputs. Count the equal eigenvalues in the sector with one nonidentity label, then in the sector with $`j`$ such labels. Bound the sector weight outside the support of a seeded ensemble and recover the full-rank lower bound in the exact case.
 
-**Prerequisites and connection.** [M03](#m03-coherent-representation-of-a-tester), [M23](#m23-a-bell-witness-against-the-heaviest-schedule), [M25](#m25-approximating-independently-sampled-frames). Exact reproduction is a separate resource requirement from bounded process error. [Independent-process comparison](../science/independent-process.md)
+**Prerequisites and connection.** [M03](#m03-coherent-representation-of-a-tester), [M23](#m23-a-bell-witness-against-the-heaviest-schedule), [M25](#m25-approximating-independently-sampled-frames). The output spectrum determines which sectors a finite error tolerance can discard. [Bell-sector converse](../science/approximate-frame-randomness.md#a-lower-bound-from-the-bell-output)
 
 ### M27 Imperfect control slots
 
@@ -228,7 +228,7 @@ The [Watrous bridge](WATROUS_BRIDGE.md) supplies the relevant textbook sections.
 
 **Central question.** Which parts of the theorem can a small retained-bath example validate directly?
 
-**Understanding target.** Identify the schedule checks, construction of the averaged accessible state, and computation of its distance for a chosen tester. Explain how changing to an independent schedule supplies a controlled comparison for that same instance.
+**Understanding target.** Identify the schedule checks, construction of the averaged accessible state, and computation of its distance for a chosen tester. Explain how changing to independent frames supplies a controlled comparison for that same instance. Verify how a sector's dimension and probability yield a separate lower bound.
 
 **Prerequisites and connection.** [M14](#m14-character-collisions-and-their-absence), [M21](#m21-a-finite-bound-for-every-corrected-port-tester), [M25](#m25-approximating-independently-sampled-frames). Finite computations probe the algebra and operation order of explicit cases, while the tester supremum is controlled analytically. [Verification](../verification/README.md) · [Process bound](../science/process-bound.md)
 
@@ -244,8 +244,8 @@ The [Watrous bridge](WATROUS_BRIDGE.md) supplies the relevant textbook sections.
 
 **Central question.** What resources suffice to protect a qubit across a finite retained-bath process, and which of those resources does the converse certify?
 
-**Understanding target.** Reconstruct the chain from private seed to pairwise-independent frames, corrected logical slots, and the tester-level error. State the matched logarithmic seed order and the assumptions needed for that comparison. Place independent-process approximation and control perturbations in the same resource account.
+**Understanding target.** Reconstruct the chain from private seed to pairwise-independent frames, corrected logical slots, and the tester-level error. State the matched logarithmic seed order for decoupling. Derive the larger seed order needed to reproduce independent frames at error $`e^{-n}`$, and identify the table setup, frame pulses and control perturbations in the resource account.
 
-**Prerequisites and connection.** [M21](#m21-a-finite-bound-for-every-corrected-port-tester), [M24](#m24-matching-order-of-seed-entropy), [M26](#m26-exact-matching-and-full-process-rank), [M27](#m27-imperfect-control-slots), [M28](#m28-what-a-finite-simulation-checks), [M29](#m29-a-private-average-in-the-presence-of-memory). This completes the account of what the controller implements and why its randomness order is necessary. [Memory model](../science/model.md) · [Process bound](../science/process-bound.md) · [Entropy converse](../science/converse.md)
+**Prerequisites and connection.** [M21](#m21-a-finite-bound-for-every-corrected-port-tester), [M24](#m24-matching-order-of-seed-entropy), [M26](#m26-exact-matching-and-full-process-rank), [M27](#m27-imperfect-control-slots), [M28](#m28-what-a-finite-simulation-checks), [M29](#m29-a-private-average-in-the-presence-of-memory). This completes the account of the two tester comparisons and their seed requirements. [Process bound](../science/process-bound.md) · [Entropy converse](../science/converse.md) · [Accuracy theorem](../science/approximate-frame-randomness.md)
 
 [Learning route](README.md) · [Watrous bridge](WATROUS_BRIDGE.md)
