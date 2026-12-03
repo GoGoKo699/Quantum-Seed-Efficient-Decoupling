@@ -2,6 +2,8 @@
 
 The [logarithmic-seed schedule](seed.md) reproduces the error scale of independent frames at bounded total coupling. Higher-order independence also approximates the independent-frame process itself. The comparison uses the same bath, slot dynamics and logical tester under both schedules.
 
+The [accuracy-dependent seed theorem](approximate-frame-randomness.md) uses the tail bound below together with a separate small-bias construction. It gives matching seed orders across the high-accuracy regime for equal-order weak slots.
+
 ## Approximation theorem
 
 Use the [joint slot model](model.md) and write $`S=\sum_{j=1}^n\beta_j^2`$ and $`L=\sqrt3\sum_{j=1}^n\beta_j`$. For an integer $`2\le t\le n`$, draw $`t`$-wise independent uniform Pauli frames. Let $`\rho_{\mathrm{seed}}`$ and $`\rho_{\mathrm{iid}}`$ denote the accessible outputs of the same tester with the short seed and independent frames, respectively. Then
