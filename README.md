@@ -4,6 +4,12 @@
 
 Each slot applies a Pauli frame before the joint qubit–bath unitary and undoes it afterward. A finite-field schedule makes each pair of frames independent. The realized frames remain private. Users can insert adaptive operations in the corrected logical frame, and the bath can retain quantum information throughout the run.
 
+## What a few leaked schedule bits cost
+
+Allow the bath to learn any k bits about the schedule before the run. At fixed total coupling, the [optimal worst-case process error](science/extension.md) rises from order 1/n with no disclosure to order √(k/n) for 1 ≤ k ≤ n. A bounded-independence construction attains this rate with O(k log₂(1+n/k)) private bits.
+
+[Worked exercise](learning/MILESTONES.md) · [Finite check](verification/check_extension.py)
+
 ## Results
 
 | Task | Guarantee |

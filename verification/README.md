@@ -20,3 +20,7 @@ The script enumerates small schedules and checks the following results.
 | [Accuracy-dependent seed](../science/approximate-frame-randomness.md) | The script enumerates the biases of the binary field sampler and checks the output distance for the retained-bath tester. It checks greedy-table marginals at orders two through four and the dimensions, eigenvalues and rank witness of three-slot Bell sectors. |
 
 In the five-slot example, the seeded and independent errors are 0.041799475 and 0.041822748 in half trace distance to the ideal output. The separation between their output states is 0.003305085. The deterministic control schedule has error 0.258973808 in this example. These figures are for the specified finite tester. The analytic sections give the guarantee over all allowed testers.
+
+## What a few leaked schedule bits cost
+
+From the repository root run `python3 verification/check_extension.py`. The [script](check_extension.py) checks finite instances of the [argument](../science/extension.md). Its assertions do not certify the general theorem.
