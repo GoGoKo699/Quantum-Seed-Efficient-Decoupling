@@ -22,3 +22,10 @@ The authoritative model uses a finite joint qubit–bath unitary in each slot, i
 - [Learning route](learning/README.md)
 - [Watrous bridge](learning/WATROUS_BRIDGE.md)
 - [Thirty project milestones](learning/MILESTONES.md)
+
+## What a few leaked schedule bits cost
+
+Allow the bath to learn any k bits about the schedule before the run. At fixed total coupling, the [optimal worst-case process error](science/extension.md) rises from order 1/n with no disclosure to order √(k/n) for 1 ≤ k ≤ n. A bounded-independence construction attains this rate with O(k log₂(1+n/k)) private bits.
+- Derivation and limits — science/extension.md
+- Worked exercise — learning/MILESTONES.md
+- Numerical checks — verification/check_extension.py

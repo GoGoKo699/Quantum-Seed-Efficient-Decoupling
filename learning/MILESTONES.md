@@ -249,3 +249,9 @@ The [Watrous bridge](WATROUS_BRIDGE.md) supplies the relevant textbook sections.
 **Prerequisites and connection.** [M21](#m21-a-finite-bound-for-every-corrected-port-tester), [M24](#m24-matching-order-of-seed-entropy), [M26](#m26-exact-matching-and-full-process-rank), [M27](#m27-imperfect-control-slots), [M28](#m28-what-a-finite-simulation-checks), [M29](#m29-a-private-average-in-the-presence-of-memory). This completes the account of the two tester comparisons and their seed requirements. [Process bound](../science/process-bound.md) · [Entropy converse](../science/converse.md) · [Accuracy theorem](../science/approximate-frame-randomness.md)
 
 [Learning route](README.md) · [Watrous bridge](WATROUS_BRIDGE.md)
+
+## Apply the final milestone
+
+**Rectify a rotation.** With four independent Pauli slots, let S be the sum of their four Z signs. Then E S = 0 and E|S| = 3/2. If the bath gets the sign of S before the run, it can turn a zero mean rotation into a linear quadrature signal. Derive these expectations by counting the 16 sign strings and explain why a population survival test would see only a second-order change.
+
+[Full derivation](../science/extension.md) · [Overview](../README.md)
