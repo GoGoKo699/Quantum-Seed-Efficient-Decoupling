@@ -29,3 +29,6 @@ Allow the bath to learn any k bits about the schedule before the run. At fixed t
 - Derivation and limits — science/extension.md
 - Worked exercise — learning/MILESTONES.md
 - Numerical checks — verification/check_extension.py
+
+For unequal slot strengths the worst k-bit disclosure error is governed by the sum of the k largest caps plus √k times the remaining Euclidean norm.
+https://github.com/GoGoKo699/Quantum-Seed-Efficient-Decoupling/blob/main/science/unequal-slots.md

@@ -12,6 +12,12 @@ The seed saving concerns the number of private random bits drawn per run. The nu
 4. Read the [seed and accuracy theorem](approximate-frame-randomness.md) for weak slots. Small-bias frames control every output character, and a fresh Bell pair at each port exposes the support needed at high precision.
 5. Use the [robustness bounds](control-robustness.md) to account for deviations from ideal controls, and the [verification](../verification/README.md) for finite calculations.
 
+## Which control slots should a leak target?
+
+For unequal slot strengths the worst k-bit disclosure error is governed by the sum of the k largest caps plus √k times the remaining Euclidean norm.
+
+[Read the argument](unequal-slots.md) · [Check the example](../verification/check_unequal_slots.py)
+
 ## What a few leaked schedule bits cost
 
 Allow the bath to learn any k bits about the schedule before the run. At fixed total coupling, the [optimal worst-case process error](extension.md) rises from order 1/n with no disclosure to order √(k/n) for 1 ≤ k ≤ n. A bounded-independence construction attains this rate with O(k log₂(1+n/k)) private bits.
